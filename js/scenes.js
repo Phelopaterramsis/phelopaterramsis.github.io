@@ -276,6 +276,19 @@ const Scenes = (() => {
       ${[0, 1, 2].map(i => `<g transform="translate(${196 + i * 36} 0)"><rect x="0" y="104" width="26" height="92" rx="6" fill="#2a3b5c"/><rect x="8" y="98" width="10" height="8" rx="2" fill="#7e8fae"/>
         <rect class="charge c${i}" x="4" y="110" width="18" height="82" rx="3" fill="${['#43eba0', '#ffb547', '#ff7a59'][i]}"/></g>`).join('')}
       <path d="M160 130 C176 120 186 100 205 98 M160 150 C190 160 220 90 241 98" fill="none" stroke="#7e8fae" stroke-width="2"/></svg>`;
+    if (art === 'buck') return `<svg viewBox="0 0 320 220" aria-hidden="true">${base}
+      <g fill="none" stroke-width="2.4" stroke-linejoin="round"><path d="M26 54 H52 V34 H70 V54 H88 V34 H106 V54 H124 V34 H142 V54 H156" stroke="#43eba0"/>
+        <path d="M178 46 H296" stroke="#46d9ff"/><path d="M162 46 h10 m-5 -5 l5 5 l-5 5" stroke="#9fb0c8" stroke-width="2"/></g>
+      <text x="26" y="24" font-family="Hanken Grotesk, sans-serif" font-size="12" font-weight="700" fill="#43eba0">36 V, 140 kHz</text>
+      <text x="296" y="34" text-anchor="end" font-family="Hanken Grotesk, sans-serif" font-size="12" font-weight="700" fill="#46d9ff">12 V</text>
+      <g fill="none" stroke="#6b7fa6" stroke-width="3"><path d="M40 134 V104 H74 M106 104 H136 M210 104 H290 V112 M290 160 V186 H40 V162 M150 104 V128 M150 152 V186 M232 104 V136 M232 150 V186"/></g>
+      <circle cx="40" cy="148" r="14" fill="#22324f" stroke="#9fb0c8" stroke-width="2.4"/><path d="M34 148 h12 M40 142 v12" stroke="#9fb0c8" stroke-width="2"/>
+      <rect x="74" y="92" width="32" height="24" rx="4" fill="#22324f" stroke="#46d9ff" stroke-width="2.4"/><path d="M82 110 l7 -12 l7 12" fill="none" stroke="#46d9ff" stroke-width="2"/><circle class="ch-blink" cx="99" cy="98" r="3" fill="#43eba0"/>
+      <path d="M150 152 L140 128 H160Z" fill="#ffcf7a"/><path d="M138 128 H162" stroke="#ffcf7a" stroke-width="3"/>
+      <path d="M136 104 c4 -16 14 -16 18 0 c4 -16 14 -16 18 0 c4 -16 14 -16 18 0 c4 -16 14 -16 20 0" fill="none" stroke="#d88a3a" stroke-width="5" stroke-linecap="round"/>
+      <path d="M220 136 H244 M220 150 H244" stroke="#9fb0c8" stroke-width="4"/>
+      <path d="M290 112 l8 6 l-16 8 l16 8 l-16 8 l16 8 l-8 6" fill="none" stroke="#ff9a3c" stroke-width="2.6" stroke-linejoin="round"/>
+      <path class="flow" d="M44 104 H286" fill="none" stroke="#46d9ff" stroke-width="2" opacity=".75"/></svg>`;
     if (art === 'transformer') return `<svg viewBox="0 0 320 220" aria-hidden="true">${base}
       <g class="field" fill="none" stroke="#46d9ff" stroke-width="1.6" stroke-dasharray="4 6" opacity=".7"><ellipse cx="160" cy="118" rx="96" ry="70"/><ellipse cx="160" cy="118" rx="122" ry="88"/></g>
       <path d="M96 56 H224 V180 H96Z M122 82 V154 H198 V82Z" fill="#3a4a66" fill-rule="evenodd"/><path d="M96 56 H224" stroke="#6b7fa6" stroke-width="3"/>

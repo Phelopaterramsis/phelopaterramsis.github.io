@@ -97,6 +97,14 @@ const CONTENT = {
       tools: ['FEA', 'Modeling & simulation', 'Power electronics'],
       results: [{ v: '1st', l: 'from my cohort in the lab' }, { v: 'Weekly', l: 'research updates presented' }, { v: '1', l: 'demo device case built' }],
       note: '', links: [], images: [] },
+    { id: 'buck', art: 'buck', title: 'Buck converter feedback control', status: 'Power electronics · UF', when: 'Fall 2026',
+      overview: 'A full feedback design for a 48 W, 140 kHz buck converter in Power Electronics I at the University of Florida: from the averaged model to a real op-amp circuit, plus an interactive simulator.',
+      problem: 'Without compensation the loop crosses over at 9.2 kHz with only 10.7° of phase margin, so the output rings and never settles exactly at 12 V. The goal was the fastest loop that keeps at least 30° of margin and holds the output within ±1%.',
+      contribution: 'Designed the converter and its control loop end to end, then checked the design on both an averaged and a switching model over the full 36–60 V input range.',
+      method: ['Steady-state design: duty cycle, ripple and continuous-conduction check', 'Small-signal models: control-to-output, line-to-output and output impedance', 'Type-III PID compensator placed for a crossover near a quarter of the switching frequency', 'Op-amp circuit with standard resistor and capacitor values', 'Line (48 → 60 V) and load (4 → 3 A) step tests', 'Interactive Python simulator with automated checks against the report'],
+      tools: ['Python (NumPy, SciPy)', 'Streamlit', 'Control design', 'Power electronics'],
+      results: [{ v: '35 kHz', l: 'crossover, up from 9.2 kHz' }, { v: '55°', l: 'phase margin, up from 10.7°' }, { v: '±1%', l: 'output held through line and load steps' }],
+      note: '', links: [], images: [] },
     { id: 'solar', art: 'solar', title: 'Renewable energy systems', status: 'Projects & internship work', when: '2020 – 2025',
       overview: 'Solar PV design, wind and solar simulation, and the hardware that keeps panels pointed at the sun.',
       problem: 'Every renewable system starts with the same questions: how much energy, at what cost, and what has to be built to get it.',
@@ -108,18 +116,24 @@ const CONTENT = {
   ],
   logbook: [
     { cat: 'Power & electrical', name: 'Dual-output flyback converter', what: 'Power electronics course project at UNL: designed, built and tested it closed-loop, with a custom dual-output transformer. 81.5% and 88.4% efficiency at 18 V and 24 V inputs.', tools: 'Power electronics hardware', url: 'https://github.com/Phelopaterramsis/Dual-Output-Flyback-Converter-Power-Electronics-Project' },
-    { cat: 'Power & electrical', name: '1 HP, 1500 RPM three-phase synchronous machine', what: 'Electromagnetic design, simulation, cost analysis and performance optimization of a 6-pole machine.', tools: 'ANSYS Maxwell', url: 'https://github.com/Phelopaterramsis/Design-Simulation-of-a-1-HP-1500-RPM-3-Phase-Synchronous-Machine-' },
-    { cat: 'Power & electrical', name: 'Multi-machine transient stability', what: 'Y-bus formulation, fault response and critical clearing times under N-1 contingency.', tools: 'MATLAB/Simulink', url: 'https://github.com/Phelopaterramsis/Smart-Grids-Transient-Stability-Fault-Analysis-Project' },
+    { cat: 'Power & electrical', name: 'Electric vehicle powertrain: modeling and control', what: [
+      'Boost converter: switching and conduction losses and efficiency of a 200 V to 500 V IGBT converter from 10 to 50 kHz, plus cascaded PI control (2 kHz current loop, 50 Hz voltage loop) tested in Simulink.',
+      'Battery and charger: equivalent-circuit Li-ion model and charger control loop (1 Hz crossover, 95° phase margin), with CC/CV charging, a 1C current limit and drive-cycle state of charge.',
+      'Speed controller: small-signal vehicle model and PI speed control for two EVs (0.62 s settling, 1.9% overshoot), tested on a 5% hill climb.'], tools: 'MATLAB, Simulink', url: '' },
+    { cat: 'Power & electrical', name: '1 HP, 1500 RPM three-phase synchronous machine', what: 'Electromagnetic design of an 18-slot, 6-pole NdFeB machine for 4.75 N·m, balancing material cost, losses and efficiency over four design iterations.', tools: 'ANSYS Maxwell', url: 'https://github.com/Phelopaterramsis/Design-Simulation-of-a-1-HP-1500-RPM-3-Phase-Synchronous-Machine-' },
+    { cat: 'Power & electrical', name: 'Multi-machine transient stability', what: 'Y-bus and Kron reduction for two generators and an infinite bus, Simulink fault simulation, swing curves and critical clearing time under an N-1 line outage.', tools: 'MATLAB/Simulink', url: 'https://github.com/Phelopaterramsis/Smart-Grids-Transient-Stability-Fault-Analysis-Project' },
     { cat: 'Power & electrical', name: 'Newton–Raphson power flow, 5-bus system', what: 'Solved voltages, angles and line flows, then validated every result independently.', tools: 'MATLAB, PowerWorld', url: 'https://github.com/Phelopaterramsis/Power-Flow-Analysis-PowerWorld-Validation-Power-Systems-Project' },
     { cat: 'Power & electrical', name: 'Solar-panel inspection drone', what: 'A UAV that combines RGB and thermal imaging with deep learning to find panel defects.', tools: 'Deep learning, UAV', url: '' },
     { cat: 'Power & electrical', name: 'Solar + EV energy optimization app', what: 'Co-developing: linear programming for solar and EV charging, with an ML forecasting layer. In development.', tools: 'Linear programming, ML', url: '' },
     { cat: 'Mechanical & control', name: 'Active car suspension control', what: 'Modeled a 2-DOF active suspension and designed controllers with pole placement and LQR.', tools: 'MATLAB, Simulink, state-space', url: 'https://github.com/Phelopaterramsis/Active-Suspension-Control-System-State-Space-Pole-Placement-LQR' },
     { cat: 'Mechanical & control', name: 'Linear inverted pendulum', what: 'Modeled and stabilized an inverted pendulum with a PID controller designed by root locus.', tools: 'MATLAB, Simulink', url: 'https://github.com/Phelopaterramsis/Linear-Inverted-Pendulum-Control-MATLAB-Simulink' },
     { cat: 'Mechanical & control', name: 'Free and forced vibration experiments', what: 'Cantilever-beam tests with Arduino data acquisition, transmissibility analysis and comparison with theory.', tools: 'Arduino, experiments', url: 'https://github.com/Phelopaterramsis/Free-Forced-Vibration-Experiments-REE-308' },
-    { cat: 'Mechanical & control', name: 'Joukowski airfoil aerodynamics', what: 'Analyzed an airfoil with 9% thickness and 5% camber, analytically and in CFD.', tools: 'MATLAB, ANSYS Fluent', url: 'https://github.com/Phelopaterramsis/Joukowski-Airfoil-Aerodynamics-MATLAB-ANSYS-Fluent' },
-    { cat: 'Math & data', name: 'Vibrating membranes', what: 'Analytical and numerical solutions for circular and rectangular membranes: separation of variables, Bessel functions, Fourier series.', tools: 'PDEs, FEATool', url: 'https://github.com/Phelopaterramsis/Analytical-Numerical-Solutions-for-Vibrating-Membranes' },
-    { cat: 'Math & data', name: 'Traffic jam solver', what: 'Modeled urban traffic with Gaussian elimination and built a GUI that suggests the least-congested road.', tools: 'Linear algebra, Python', url: 'https://github.com/Phelopaterramsis/Traffic-Jam-Solver-Using-Linear-Algebra-On-Time-' },
-    { cat: 'Math & data', name: 'Income inequality in Egypt', what: 'Statistical study of how gender, education and household size relate to income, using CAPMAS data.', tools: 'Statistics', url: 'https://github.com/Phelopaterramsis/A-Study-of-Income-Inequality-in-Egypt-MATH-301-Probability-Statistics-' }
+    { cat: 'Mechanical & control', name: 'Joukowski airfoil aerodynamics', what: 'Streamlines, surface pressure, and lift and moment curves from −5° to 10° for an airfoil with 9% thickness and 5% camber, checked in CFD.', tools: 'MATLAB, ANSYS Fluent', url: 'https://github.com/Phelopaterramsis/Joukowski-Airfoil-Aerodynamics-MATLAB-ANSYS-Fluent' },
+    { cat: 'Math, data & software', name: 'Vibrating membranes', what: 'Analytical and numerical solutions for circular and rectangular membranes: separation of variables, Bessel functions, Fourier series.', tools: 'PDEs, FEATool', url: 'https://github.com/Phelopaterramsis/Analytical-Numerical-Solutions-for-Vibrating-Membranes' },
+    { cat: 'Math, data & software', name: 'Traffic jam solver', what: 'Modeled urban traffic with Gaussian elimination and built a GUI that suggests the least-congested road.', tools: 'Linear algebra, Python', url: 'https://github.com/Phelopaterramsis/Traffic-Jam-Solver-Using-Linear-Algebra-On-Time-' },
+    { cat: 'Math, data & software', name: 'Income inequality in Egypt', what: 'Hypothesis tests (Pearson and point-biserial correlation) on CAPMAS data: a clear gender pay gap and a link between education and income.', tools: 'Statistics, Excel', url: 'https://github.com/Phelopaterramsis/A-Study-of-Income-Inequality-in-Egypt-MATH-301-Probability-Statistics-' },
+    { cat: 'Math, data & software', name: 'Phytoplankton growth model', what: 'Team paper comparing Monod, Droop and Blackman growth laws in a plankton ecosystem model, and how each changes the simulated populations.', tools: 'ODE modeling', url: '' },
+    { cat: 'Math, data & software', name: 'COVIDx', what: 'My first program, built with a teammate: a desktop app for COVID-19 symptom checks, medicine suggestions and government case reporting, with accounts and login.', tools: 'Python, Tkinter', url: '' }
   ],
 
   /* ---------- EXPERIENCE ---------- */
@@ -166,24 +180,24 @@ const CONTENT = {
 
   /* ---------- SKILLS ---------- */
   cvSkills: [
-    { cat: 'Power & energy systems', text: 'Power electronics, power-flow & transient stability analysis, fault studies & N-1 contingency, microgrids & energy management, battery energy storage, PV/solar design, grid integration, substations' },
+    { cat: 'Power & energy systems', text: 'Power electronics (DC-DC converter loss analysis & control), battery modeling & charging, power-flow & transient stability analysis, fault studies & N-1 contingency, microgrids & energy management, battery energy storage, PV/solar design, grid integration, substations' },
     { cat: 'Modeling & simulation', text: 'MATLAB/Simulink, PLECS, PowerWorld Simulator, ETAP, ANSYS (CFD, FSI, modal, FEA), Lumerical (FDTD), PVsyst, PVcase, AutoCAD, SolidWorks, Autodesk Inventor, SketchUp' },
     { cat: 'Programming & ML', text: 'Python (NumPy, pandas, scikit-learn, TensorFlow/PyTorch), C++, Git/GitHub, ML regression (Random Forest, Gradient Boosting, SVR), large-dataset processing, data visualization, Excel, Power BI/Tableau' }
   ],
   skills: [
     { cat: 'Power & energy systems', key: 'energy', items: [
-      { s: 'Pe', n: 'Power electronics', used: ['Dual-output flyback converter', 'Solid-state transformer magnetics at UNL'] },
+      { s: 'Pe', n: 'Power electronics', used: ['Buck converter feedback design at UF', 'Dual-output flyback converter at UNL', 'EV drivetrain boost converter', 'Solid-state transformer magnetics at UNL'] },
       { s: 'Pf', n: 'Power flow & transient stability', used: ['Newton–Raphson 5-bus power flow', 'Multi-machine transient stability study'] },
       { s: 'N1', n: 'Fault studies & N-1 contingency', used: ['Critical clearing times under N-1 contingency'] },
       { s: 'Mg', n: 'Microgrids & energy management', used: ['AI-based EMS for a paper-factory microgrid'] },
-      { s: 'Bs', n: 'Battery energy storage', used: ['Battery state-estimation research', 'BESS exposure at Elsewedy Electric'] },
+      { s: 'Bs', n: 'Battery energy storage', used: ['Battery state-estimation research', 'EV battery model and CC/CV charging', 'BESS exposure at Elsewedy Electric'] },
       { s: 'Pv', n: 'PV / solar design', used: ['Residential PV at Tomorrow Solar', 'Off-grid PV for the Zewail City cafeteria'] },
       { s: 'Gi', n: 'Grid integration', used: ['Utility-scale solar work at Elsewedy Electric'] },
       { s: 'Ss', n: 'Substations', used: ['Elsewedy Electric internship'] },
       { s: 'Em', n: 'Electric machines', used: ['1 HP synchronous machine design in ANSYS Maxwell', 'Electric Machines course at UNL'] }
     ] },
     { cat: 'Modeling & simulation', key: 'sw', items: [
-      { s: 'Sl', n: 'MATLAB / Simulink', used: ['Paper-factory microgrid model', 'Transient stability study', 'Active suspension and inverted pendulum control'] },
+      { s: 'Sl', n: 'MATLAB / Simulink', used: ['Paper-factory microgrid model', 'Transient stability study', 'EV converter, battery and speed control', 'Active suspension and inverted pendulum control'] },
       { s: 'Pl', n: 'PLECS', used: [] },
       { s: 'Pw', n: 'PowerWorld Simulator', used: ['Validated the 5-bus power flow'] },
       { s: 'Et', n: 'ETAP', used: [] },
@@ -199,7 +213,7 @@ const CONTENT = {
       { s: 'Su', n: 'SketchUp', used: ['PV site modeling at Tomorrow Solar'] }
     ] },
     { cat: 'Programming & ML', key: 'ai', items: [
-      { s: 'Py', n: 'Python (NumPy, pandas)', used: ['Battery ML models', 'AI-based EMS', 'Traffic jam solver GUI'] },
+      { s: 'Py', n: 'Python (NumPy, pandas)', used: ['Battery ML models', 'AI-based EMS', 'Buck converter simulator (Streamlit)', 'Traffic jam solver GUI', 'COVIDx desktop app'] },
       { s: 'Ml', n: 'ML regression (scikit-learn)', used: ['Random Forest, Gradient Boosting and SVR for SoC/SoH/RUL'] },
       { s: 'Dl', n: 'TensorFlow / PyTorch', used: ['Solar-panel inspection drone: defect detection'] },
       { s: 'C+', n: 'C++', used: [] },
@@ -212,7 +226,7 @@ const CONTENT = {
       { s: 'Ar', n: 'Arduino', used: ['Data acquisition for vibration experiments'] }
     ] },
     { cat: 'Control & mechanical design', key: 'ctl', items: [
-      { s: 'Ct', n: 'Control systems (PID, state-space, LQR)', used: ['Active suspension: pole placement and LQR', 'Inverted pendulum: PID by root locus'] },
+      { s: 'Ct', n: 'Control systems (PID, state-space, LQR)', used: ['Type-III PID control of a buck converter', 'Cascaded PI control of an EV boost converter', 'EV speed controller', 'Active suspension: pole placement and LQR', 'Inverted pendulum: PID by root locus'] },
       { s: 'Md', n: 'Mechanical design', used: ['Solar-tracking actuator: power screw, gears, shafts, bearings', 'Wind turbine blade design'] }
     ] },
     { cat: 'Media & communication', key: 'media', items: [
@@ -276,7 +290,7 @@ const CONTENT = {
 
   /* ---------- CV ---------- */
   summary: 'M.S. student in Electrical & Computer Engineering (thesis track) at the University of Florida, with a B.Eng. in Renewable Energy Engineering from Zewail City. Published research on machine learning for battery health, a thesis on AI-based energy management for a hybrid microgrid, and industry internships in solar design, utility-scale renewables and field engineering.',
-  interestsResearch: ['AI and machine learning for energy and physical systems', 'Power electronics, power systems and smart grids', 'Control and optimization of energy systems', 'Battery health and energy storage', 'Energy-efficient computing and data-center power and thermal management'],
+  interestsResearch: ['AI/ML and energy analytics', 'Renewables, power electronics, power systems and smart grids', 'Energy-system control, optimization and techno-economics', 'Battery health and energy storage', 'Energy-efficient computing and data-center power and thermal management'],
 
   /* ---------- INTERESTS ---------- */
   interests: [

@@ -494,13 +494,15 @@
       const head = l.cat && l.cat !== lastCat ? `<tr class="lb-cat"><th colspan="3" scope="colgroup">${esc(l.cat)}</th></tr>` : '';
       lastCat = l.cat || lastCat;
       const name = l.url ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)}</a>` : esc(l.name);
-      return head + `<tr><td>${name}</td><td>${esc(l.what)}</td><td>${esc(l.tools)}</td></tr>`;
+      const what = Array.isArray(l.what) ? `<ul class="lb-sub">${l.what.map(w => { const k = w.indexOf(': '); return `<li>${k > 0 ? `<b>${esc(w.slice(0, k))}:</b> ${esc(w.slice(k + 2))}` : esc(w)}</li>`; }).join('')}</ul>` : esc(l.what);
+      return head + `<tr><td>${name}</td><td>${what}</td><td>${esc(l.tools)}</td></tr>`;
     }).join('');
     $('#logbook tbody').innerHTML = rows;
     let nb = 0;
     $$('#logbook tbody tr').forEach(tr => { if (!tr.classList.contains('lb-cat')) nb++; if (nb > 4 || (nb === 4 && tr.classList.contains('lb-cat'))) tr.classList.add('lb-more'); });
-    moreToggle($('#logbook').parentElement, $('#logbook'), `Show all ${D.logbook.length} projects`, 'Show fewer projects');
+    moreToggle($('#logbook').parentElement, $('#logbook'), `Show all ${lbCount()} projects`, 'Show fewer projects');
   }
+  function lbCount() { return D.logbook.reduce((t, l) => t + (Array.isArray(l.what) ? l.what.length : 1), 0); }
   function openProject(i) {
     const p = D.projects[i];
     const imgs = (p.images || []).map(src => `<img src="${esc(src)}" alt="${esc(p.title)}" loading="lazy">`).join('');
@@ -751,7 +753,7 @@
       L.scholar && ['sch', 'Google Scholar', `<a href="${esc(L.scholar)}" target="_blank" rel="noopener">Research profile</a>`],
       L.orcid && ['sch', 'ORCID', `<a href="${esc(L.orcid)}" target="_blank" rel="noopener">${esc(strip(L.orcid))}</a>`],
       L.researchgate && ['sch', 'ResearchGate', `<a href="${esc(L.researchgate)}" target="_blank" rel="noopener">Research profile</a>`],
-      ['doc', 'CV', `<span>Two pages, updated November 2026</span>`, `<span class="acts"><button class="copy" data-pdf="cv">View</button><a class="copy" href="${esc(L.cv)}" download style="text-decoration:none;color:inherit;display:inline-flex;align-items:center">Download</a></span>`]
+      ['doc', 'CV', `<span>Two pages, updated December 2026</span>`, `<span class="acts"><button class="copy" data-pdf="cv">View</button><a class="copy" href="${esc(L.cv)}" download style="text-decoration:none;color:inherit;display:inline-flex;align-items:center">Download</a></span>`]
     ].filter(Boolean);
     $('#channels').innerHTML = rows.map(r => `<li><span class="ic" aria-hidden="true">${IC[r[0]]}</span><span class="t"><small>${r[1]}</small>${r[2]}</span>${r[3] || ''}</li>`).join('');
     $('#contact').addEventListener('click', async e => {
@@ -798,7 +800,7 @@
     const brief = p => p.id === 'ems'
       ? [p.status, ...p.results.map(r => `${r.v.replace(/ t$/, ' tons of').replace(/ yr$/, '-year')} ${r.l}`)].filter(Boolean).join(' · ')
       : `${p.results[0].v} ${p.results[0].l}`;
-    const nProj = D.projects.length + D.logbook.length;
+    const nProj = D.projects.length + lbCount();
     const awards = D.achievements.filter(a => a.kind !== 'scholar');
     const colName = c => (D.achievementCols.find(x => x[0] === c) || [c, c])[1];
     const nums = [
