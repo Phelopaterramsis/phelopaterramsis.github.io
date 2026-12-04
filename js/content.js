@@ -42,7 +42,7 @@ const CONTENT = {
       points: ['Led my thesis team: an AI energy management system that cut a factory microgrid’s operating cost by 32%', 'Elsewedy Electric: substations, storage, utility-scale solar, and an AI drone for panel inspection', 'Graduated in the top 10% with all three university medals', 'Tomorrow Solar: residential PV design, from layout to yield'],
       unlocked: ['AUC Grand Challenge top 10 (2024)', 'B.Eng. (2025)'] },
     { id: 'florida', level: 'Florida', title: 'The next chapter', when: 'Aug 2026 – now', place: 'University of Florida, M.S. ECE (thesis track)', city: 'Gainesville, Florida', geo: [-82.3, 29.65], gear: 'backpack',
-      points: ['Hagan International Scholarship and ECE Achievement Award', 'Joined the TEA Lab (Nov 2026): AI and anomaly detection for safe autonomous systems', 'Graduate work in machine learning, power electronics and AI for energy', 'ECE Ambassador: mentoring students on grad school, courses, CVs and research'],
+      points: ['Hagan International Scholarship and ECE Achievement Award', 'Joined NES Labs (Dec 2026): control and automation for a data-center cooling test rig', 'Joined the TEA Lab (Nov 2026): AI and anomaly detection for safe autonomous systems', 'Graduate work in machine learning, power electronics and AI for energy', 'ECE Ambassador: mentoring students on grad school, courses, CVs and research'],
       unlocked: ['First paper published (Jun 2026)'] },
     { id: 'next', level: '?', title: 'A new place to grow', when: 'Next', place: 'Wherever the next challenge is', city: 'Somewhere new', geo: null, gear: '', future: true,
       points: ['A summer 2027 energy research internship, somewhere new', 'Thesis research on AI-driven optimization of energy systems and data centers', 'Someday: a company that uses AI to solve energy problems in the Middle East and Africa'],
@@ -138,6 +138,8 @@ const CONTENT = {
 
   /* ---------- EXPERIENCE ---------- */
   experience: [
+    { id: 'nes', bank: 'work', short: 'UF NES Labs', org: 'Nanostructured Energy Systems Laboratories, University of Florida', role: 'Graduate Researcher', when: 'Dec 2026 – now',
+      did: ['Building the control and automation system for a data-center cooling test rig with Dr. Saeed Moghaddam: two cooling loops, with pumps, fans and heaters standing in for chips', 'The goal is to hold the rig accurately at its target conditions, then add an operator interface for live readings, switching individual heaters off, and manual and automatic modes'], skills: ['Control & automation', 'Data-center cooling', 'Thermal systems'] },
     { id: 'tea', bank: 'work', short: 'UF TEA Lab', org: 'TEA Lab, University of Florida', role: 'Graduate Researcher', when: 'Nov 2026 – now',
       did: ['AI-based anomaly detection for safer learning-enabled autonomous systems, tested on small-scale autonomous racing cars'], skills: ['Machine learning', 'Anomaly detection', 'Autonomous systems'] },
     { id: 'tomorrow', bank: 'work', org: 'Tomorrow Solar', role: 'PV Design Engineer Intern', when: 'Jul – Dec 2025',
@@ -226,7 +228,7 @@ const CONTENT = {
       { s: 'Ar', n: 'Arduino', used: ['Data acquisition for vibration experiments'] }
     ] },
     { cat: 'Control & mechanical design', key: 'ctl', items: [
-      { s: 'Ct', n: 'Control systems (PID, state-space, LQR)', used: ['Type-III PID control of a buck converter', 'Cascaded PI control of an EV boost converter', 'EV speed controller', 'Active suspension: pole placement and LQR', 'Inverted pendulum: PID by root locus'] },
+      { s: 'Ct', n: 'Control systems (PID, state-space, LQR)', used: ['Type-III PID control of a buck converter', 'Cascaded PI control of an EV boost converter', 'EV speed controller', 'Active suspension: pole placement and LQR', 'Inverted pendulum: PID by root locus', 'Data-center cooling rig control at NES Labs'] },
       { s: 'Md', n: 'Mechanical design', used: ['Solar-tracking actuator: power screw, gears, shafts, bearings', 'Wind turbine blade design'] }
     ] },
     { cat: 'Media & communication', key: 'media', items: [
@@ -321,6 +323,6 @@ const CONTENT = {
   ],
 
   /* ---------- NOW & NEXT ---------- */
-  doing: ['M.S. ECE at UF, thesis track', 'Research in UF’s TEA Lab: AI for safe autonomous systems, with a paper in progress', 'Second paper: AI models for e-motorcycle battery packs', 'Co-developing a Solar + EV optimization app', 'ECE Ambassador and the EII IGNITE entrepreneurship program'],
+  doing: ['M.S. ECE at UF, thesis track', 'Research in UF’s NES Labs: control and automation for data-center cooling', 'Research in UF’s TEA Lab: AI for safe autonomous systems, with a paper in progress', 'Second paper: AI models for e-motorcycle battery packs', 'Co-developing a Solar + EV optimization app', 'ECE Ambassador and the EII IGNITE entrepreneurship program'],
   next: ['Thesis research on AI-driven optimization of energy systems, especially data centers', 'A summer 2027 energy research internship', 'Long term: research, technology and a company that uses AI to solve energy problems in the Middle East and Africa']
 };
