@@ -42,7 +42,7 @@ const CONTENT = {
       points: ['Led my thesis team: an AI energy management system that cut a factory microgrid’s operating cost by 32%', 'Elsewedy Electric: substations, storage, utility-scale solar, and an AI drone for panel inspection', 'Graduated in the top 10% with all three university medals', 'Tomorrow Solar: residential PV design, from layout to yield'],
       unlocked: ['AUC Grand Challenge top 10 (2024)', 'B.Eng. (2025)'] },
     { id: 'florida', level: 'Florida', title: 'The next chapter', when: 'Aug 2026 – now', place: 'University of Florida, M.S. ECE (thesis track)', city: 'Gainesville, Florida', geo: [-82.3, 29.65], gear: 'backpack',
-      points: ['Hagan International Scholarship and ECE Achievement Award', 'Joined NES Labs (Dec 2026): control and automation for a data-center cooling test rig', 'Joined the TEA Lab (Nov 2026): AI and anomaly detection for safe autonomous systems', 'Graduate work in machine learning, power electronics and AI for energy', 'ECE Ambassador: mentoring students on grad school, courses, CVs and research'],
+      points: ['GPA 4.0/4.0, Hagan International Scholarship, ECE Achievement Award', 'Joined NES Labs (Dec 2026): control and automation for a data-center cooling test rig', 'Joined the TEA Lab (Nov 2026): AI and anomaly detection for safe autonomous systems', 'Graduate work in machine learning, power electronics and AI for energy', 'ECE Ambassador: mentoring students on grad school, courses, CVs and research'],
       unlocked: ['First paper published (Jun 2026)'] },
     { id: 'next', level: '?', title: 'A new place to grow', when: 'Next', place: 'Wherever the next challenge is', city: 'Somewhere new', geo: null, gear: '', future: true,
       points: ['A summer 2027 energy research internship, somewhere new', 'Thesis research on AI-driven optimization of energy systems and data centers', 'Someday: a company that uses AI to solve energy problems in the Middle East and Africa'],
@@ -58,7 +58,7 @@ const CONTENT = {
     { id: 'unl', short: 'UNL', name: 'University of Nebraska–Lincoln', degree: 'Exchange semester, Renewable Energy Engineering', when: 'Aug – Dec 2023', where: 'Lincoln, Nebraska, USA',
       notes: ['1 of 3 students selected for a fully funded exchange', 'Research intern, Power & Energy Lab', 'Courses: Electric Machines, Power Electronics, Mechatronics & Robotics, Numerical Analysis'] },
     { id: 'uf', short: 'UF', name: 'University of Florida', degree: 'M.S. Electrical & Computer Engineering (thesis track)', when: 'Aug 2026 – May 2028 (expected)', where: 'Gainesville, Florida, USA',
-      notes: ['Hagan International Scholarship', 'ECE Achievement Award', 'Focus: AI and optimization for energy systems'] }
+      notes: ['GPA: 4.0/4.0', 'Hagan International Scholarship', 'ECE Achievement Award', 'Focus: AI and optimization for energy systems'] }
   ],
   coursework: [
     { group: 'Electrical & power', items: ['Circuits & Electronics', 'Advanced Circuits Design', 'Electric Machines', 'Power Electronics', 'Power Systems', 'Smart Grid', 'Electric Vehicles', 'Power Plant Technology'] },
@@ -291,7 +291,7 @@ const CONTENT = {
   achievementCols: [['2017', '2017'], ['2019', '2019'], ['2020', '2020'], ['2021', '2021'], ['2023', '2023'], ['2024', '2024'], ['Zewail', 'Zewail City'], ['2026', '2026']],
 
   /* ---------- CV ---------- */
-  summary: 'M.S. student in Electrical & Computer Engineering (thesis track) at the University of Florida, with a B.Eng. in Renewable Energy Engineering from Zewail City. Published research on machine learning for battery health, a thesis on AI-based energy management for a hybrid microgrid, and industry internships in solar design, utility-scale renewables and field engineering.',
+  summary: 'M.S. student in Electrical & Computer Engineering (thesis track) at the University of Florida (GPA 4.0/4.0), with a B.Eng. in Renewable Energy Engineering from Zewail City. Published research on machine learning for battery health, a thesis on AI-based energy management for a hybrid microgrid, and industry internships in solar design, utility-scale renewables and field engineering.',
   interestsResearch: ['AI/ML and energy analytics', 'Renewables, power electronics, power systems and smart grids', 'Energy-system control, optimization and techno-economics', 'Battery health and energy storage', 'Energy-efficient computing and data-center power and thermal management'],
 
   /* ---------- INTERESTS ---------- */
@@ -323,6 +323,6 @@ const CONTENT = {
   ],
 
   /* ---------- NOW & NEXT ---------- */
-  doing: ['M.S. ECE at UF, thesis track', 'Research in UF’s NES Labs: control and automation for data-center cooling', 'Research in UF’s TEA Lab: AI for safe autonomous systems, with a paper in progress', 'Second paper: AI models for e-motorcycle battery packs', 'Co-developing a Solar + EV optimization app', 'ECE Ambassador and the EII IGNITE entrepreneurship program'],
+  doing: ['M.S. ECE at UF, thesis track, GPA 4.0/4.0', 'Research in UF’s NES Labs: control and automation for data-center cooling', 'Research in UF’s TEA Lab: AI for safe autonomous systems, with a paper in progress', 'Second paper: AI models for e-motorcycle battery packs', 'Co-developing a Solar + EV optimization app', 'ECE Ambassador and the EII IGNITE entrepreneurship program'],
   next: ['Thesis research on AI-driven optimization of energy systems, especially data centers', 'A summer 2027 energy research internship', 'Long term: research, technology and a company that uses AI to solve energy problems in the Middle East and Africa']
 };
