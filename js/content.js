@@ -10,7 +10,7 @@ const CONTENT = {
     linkedin: 'https://www.linkedin.com/in/phelopater',
     github: 'https://github.com/Phelopaterramsis',
     scholar: '',
-    orcid: '',
+    orcid: 'https://orcid.org/0009-0001-6757-7133',
     researchgate: '',
     cv: 'assets/Phelopater_Ramsis_CV.pdf',
     photo: 'assets/phelo.jpg'
